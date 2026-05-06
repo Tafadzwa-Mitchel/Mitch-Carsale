@@ -1,4 +1,12 @@
+import Image from 'next/image';
+
 export default function HomePage() {
+  const vehicles = [
+    { name: 'Roadster', image: '/Vehicles/roadster.jpg' },
+    { name: 'SUV Elite', image: '/Vehicles/SUV_elite.jpg' },
+    { name: 'Electric Touring', image: '/Vehicles/electric_touring.jpg' },
+  ];
+
   return (
     <main className="page-shell">
       <section className="hero-section">
@@ -41,10 +49,17 @@ export default function HomePage() {
           <h2>High-performance cars with exceptional value.</h2>
         </div>
         <div className="card-grid">
-          {['Roadster', 'SUV Elite', 'Electric Touring'].map((model) => (
-            <article key={model} className="inventory-card">
-              <div className="inventory-image" />
-              <h3>{model}</h3>
+          {vehicles.map((vehicle) => (
+            <article key={vehicle.name} className="inventory-card">
+              <div className="inventory-image">
+                <Image
+                  src={vehicle.image}
+                  alt={vehicle.name}
+                  fill
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
+              <h3>{vehicle.name}</h3>
               <p>Stylish design, advanced safety, and seamless driving comfort.</p>
               <a href="#contact" className="button text-link">
                 Book a consultation
@@ -100,9 +115,9 @@ export default function HomePage() {
               vehicle appraisal.
             </p>
             <ul className="contact-list">
-              <li>📍 1250 Auto Avenue, Los Angeles</li>
+              <li>📍 Harare,Zimbabwe</li>
               <li>✉️ hello@mitchcarsale.com</li>
-              <li>📞 (555) 012-3456</li>
+              <li>📞 (263) 715433506</li>
             </ul>
           </div>
           <form className="contact-form">

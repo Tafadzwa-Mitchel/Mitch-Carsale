@@ -192,9 +192,10 @@ button, input, textarea {
 }
 
 .inventory-image {
-  min-height: 190px;
+  position: relative;
   border-radius: 24px;
-  background: linear-gradient(180deg, rgba(59, 142, 255, 0.18), rgba(4, 7, 18, 1));
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
 }
 
 .inventory-card h3 {
